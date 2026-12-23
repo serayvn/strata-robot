@@ -1,0 +1,66 @@
+# Strata robot: watches the markets and the news and posts alerts to your Discord channel.
+# Nothing to change here. Times are UTC. Minute 0 is avoided because GitHub is busiest then.
+name: Strata robot
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'           # twice an hour
+    - cron: '17,27,47,57 * * * *'    # extra checks for a public repo, where they are free
+  workflow_dispatch:                 # the "Run workflow" button
+    inputs:
+      test:
+        description: 'Send a test message'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write                    # only to save the robot's memory and its news list in this repo
+
+jobs:
+  robot:
+    # A private repo skips the extra checks before they start, so they use none of its free minutes.
+    if: github.event_name != 'schedule' || github.event.schedule == '7,37 * * * *' || github.event.repository.private != true
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    concurrency:                     # never two at once, so nothing is posted twice
+      group: strata-robot
+      cancel-in-progress: false
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      ACCOUNT_USD: ${{ secrets.ACCOUNT_USD || vars.ACCOUNT_USD }}
+      SIZE: ${{ secrets.SIZE || vars.SIZE }}
+    steps:
+      - name: Get the newest files
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}   # the newest memory, not the one from when this run was planned
+
+      - name: Trade alerts
+        timeout-minutes: 2
+        run: node robot.mjs
+        env:
+          SEND_TEST: ${{ inputs.test }}
+
+      - name: Early news
+        if: ${{ !cancelled() }}         # also when the step above failed
+        timeout-minutes: 2
+        run: node news-run.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # GitHub's own short-lived pass, to search new public projects
+
+      - name: Remember what was sent
+        if: ${{ !cancelled() }}
+        run: |
+          for f in state.json news-log.jsonl; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Robot memory"
+          for i in 1 2 3 4 5; do
+            git pull -q --rebase && git push -q && exit 0
+            sleep 4
+          done
+          echo "Could not save the memory. The next run may repeat a message. See 'If something is wrong' in the README."
+          exit 1
