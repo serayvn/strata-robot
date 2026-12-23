@@ -441,9 +441,20 @@
    "tree|1798048899457ZP3NNIaEWPP32in": 1798050296230,
    "tree|1798049075075FoZSNDaMFOoFMZh": 1798050296230,
    "edgar|0001771146-26-002614:etfot-goldenportfolioetf48a.htm": 1798051717066,
-   "hn|https://github.com/anthropics/crypto-notes/tree/main": 1798055126391
+   "hn|https://github.com/anthropics/crypto-notes/tree/main": 1798055126391,
+   "edgar|0001213900-26-132459:ea0315159-10k_21shares.htm": 1798064177200,
+   "edgar|0001104659-26-140643:tm2626975-2_s1a.htm": 1798064177200,
+   "edgar|0001213900-26-132602:ea0316312-424b3_21shares.htm": 1798064177200
   },
   "last": [
+   {
+    "title": "21Shares Dogecoin ETF  (TDOG) filed a 424B3 that names Zcash",
+    "at": 1798064177200
+   },
+   {
+    "title": "Winklevoss Zcash ETF  (WINK) filed a S-1/A that names Zcash",
+    "at": 1798064177200
+   },
    {
     "title": "Anthropic: Crypto-Notes",
     "at": 1798055126391
