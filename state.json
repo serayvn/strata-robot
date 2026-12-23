@@ -355,9 +355,14 @@
    "hn|https://blog.google/security/post-quantum-security-on-android/": 1798006621512,
    "zforum|https://forum.zcashcommunity.com/t/bonsai-has-its-own-version-of-the-ecdsa-bad-nonce-bug-no-node-can-catch-it-so-i-built-a-watcher/60424": 1798006621512,
    "tree|1798031791481DMMCCZMSCE": 1798032620913,
-   "edgar|0001193125-26-507849:d207523d485bxt.htm": 1798043387495
+   "edgar|0001193125-26-507849:d207523d485bxt.htm": 1798043387495,
+   "tree|1798047561215ZZFuutmZooFmhFapma": 1798047842869
   },
   "last": [
+   {
+    "title": "ZEC: Zcash Foundation urges users to move ZEC out of FROST multisigs, halts FROST as post-quantum migration accelerates",
+    "at": 1798047842869
+   },
    {
     "title": "PROSHARES TRUST filed a 485BXT that names Zcash",
     "at": 1798043387495
