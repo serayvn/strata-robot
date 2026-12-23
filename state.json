@@ -265,9 +265,14 @@
    "delving|https://delvingbitcoin.org/t/sok-waystone-hashcover-and-hsm-support/3833": 1797991660478,
    "delving|https://delvingbitcoin.org/t/shrincs-signing-performance-on-hardware-wallets/3809": 1797991660478,
    "tree|2135516498789593452": 1797991660478,
-   "delving|https://delvingbitcoin.org/t/what-does-an-ecc-break-involve-in-engineering-terms/3975": 1797994192694
+   "delving|https://delvingbitcoin.org/t/what-does-an-ecc-break-involve-in-engineering-terms/3975": 1797994192694,
+   "delving|https://delvingbitcoin.org/t/waystone-in-the-fog-of-war/3980": 1798004877075
   },
   "last": [
+   {
+    "title": "Waystone in the Fog of War",
+    "at": 1798004877075
+   },
    {
     "title": "What does an ECC break involve in engineering terms?",
     "at": 1797994192694
