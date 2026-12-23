@@ -1,89 +1,101 @@
 # Strata robot
 
-It watches BTC, ZEC, gold, ETH and SOL while your PC is off and posts alerts to your Discord channel.
+It watches BTC, ZEC, gold, ETH and SOL while your PC is off and sends every trade to your Discord: what to do, why, where the stop and the target are, with a picture.
 It only sends messages. It can't trade and it knows no account or password.
 
-**Never paste your webhook link in a chat, not even to an AI, and never into a file here.** Anyone who has it can post in your channel. It goes in one place only: the secret box in step 4.
+**Never paste your webhook link in a chat, not even to an AI, and never into a file here.** Anyone who has it can post in your channel. It goes in two places only: the secret box on GitHub (step 3) and the Discord box in Strata's settings (step 5).
 
-## Set it up (about 5 minutes, on your PC)
+## You already have the robot? Update it (5 minutes)
 
-You need: a GitHub account, an empty **public** repo named `strata-robot`, and your Discord webhook link.
-(Webhook: Discord > move the mouse over your channel > gear > **Integrations** > **Webhooks** > **New Webhook** > click it > **Copy Webhook URL**.)
+### 1. Upload the new files
+1. Right-click `strata-robot.zip` > **Extract All** > **Extract**. Open the folder until you see `robot.mjs`.
+2. Open your repo on github.com > **Add file** > **Upload files**.
+3. In the unzipped folder press **Ctrl+A** and drag everything onto the GitHub page. Wait until all names are listed, also the new ones `discord.mjs` and `chart.mjs`.
+4. Press the green **Commit changes**.
 
-### 1. Unzip
-Right-click `strata-robot.zip` > **Extract All** > **Extract**. Open the folder `strata-robot` until you see `robot.mjs`.
+Your timer, your secrets and the robot's memory stay as they are.
 
-### 2. Upload the files
-1. Open your repo on github.com and click **uploading an existing file** (blue words near the top).
-   Can't find it? **Add file** > **Upload files**.
-2. In the unzipped folder press **Ctrl+A** and drag everything onto the GitHub page. Wait until all names are listed.
-3. Press the green **Commit changes**.
-4. Check: `robot.mjs` is right there in the file list of your repo, not inside another folder.
+### 2. Make a second channel for news
+You can skip this. Then news and trades come in one channel.
+1. In Discord press the **+** next to **Text Channels**, name it `news`, press **Create Channel**.
+2. Move the mouse over the new channel > gear > **Integrations** > **Webhooks** > **New Webhook** > click it > **Copy Webhook URL**.
 
-### 3. Add the timer file by hand
-GitHub's upload page leaves out folders that start with a dot, so `.github` is probably missing now. That's normal.
-Already see a folder `.github` in your repo? Skip to step 4.
+### 3. Put both links into the secret
+1. Copy the link of your trades channel too: gear next to that channel > **Integrations** > **Webhooks** > click the webhook > **Copy Webhook URL**. GitHub never shows the old one, so you need both.
+2. On GitHub: **Settings** (top of the repo) > **Secrets and variables** (left) > **Actions** > the pencil next to `DISCORD_WEBHOOK`.
+3. Paste the **trades link first**, then a space, then the **news link**. Press **Update secret**.
 
-1. **Add file** > **Create new file**.
-2. In the name box type exactly `.github/workflows/strata.yml` (each `/` makes a folder).
-3. Open `timer.txt` from the unzipped folder (Windows may call it just `timer`). Press **Ctrl+A**, **Ctrl+C**. Click the big empty box on GitHub, press **Ctrl+V**.
-4. **Commit changes...**, then **Commit changes** again.
-5. Check: your repo now shows a folder `.github`. Click it until you see `strata.yml`.
+### 4. Test it
+**Actions** > left **Strata robot** > right **Run workflow** > leave **Send a test message** ticked > green **Run workflow**.
+Within two minutes there is a message with a picture of the five markets in your trades channel, and a short one in the news channel.
 
-### 4. Tell it your secrets
-**Settings** (top of the repo) > **Secrets and variables** (left) > **Actions** > **New repository secret**. Do this twice:
+### 5. Connect Strata on your PC
+Some trades last only minutes and need numbers GitHub can't read. Strata sends those itself while it's open.
+In Strata: the three dots at the bottom left > **Settings** > **Discord** > paste the link of your **trades** channel > **Connect** > **Send a test**.
+
+## What you get
+
+| Message | When | Sound |
+|---|---|---|
+| **Plan** | about 9 am: what every market waits for, up and down, for both setups | yes |
+| **Get ready** | price is close to a trade | yes |
+| **Trade** | what to do, until when, stop, target, three sizes to pick from, why, how sure | yes |
+| **Too late** | the entry is over. It never comes back | no |
+| **Move the stop** | a 4h trend is far in profit | yes |
+| **Close it** | target, stop, time is up or the trend is over | yes |
+| **Recap** | about 9 pm: what ended today, what is open, the last 30 days | yes |
+| **Early news** | only big first-hand news about BTC, ZEC or gold, while price hasn't moved much | yes |
+
+**1 am to 8 am only A+ trades make a sound.** The others wait until 8 am and only come if they're still good. So always set your stop on Lighter, and the target if there is one.
+
+**Two accounts on Lighter.** Every message says which one:
+
+| Setup A, quick trade: second account | Markets | You can get in for | Ends |
+|---|---|---|---|
+| Range break | all five | 3 hours | after 24 hours, has a target |
+| Squeeze | all five | 6 hours | after 24 hours, has a target |
+| Dip buy | ZEC | 2 hours | after 24 hours, has a target |
+
+| Setup B, longer hold: main account | Markets | You can get in for | Ends |
+|---|---|---|---|
+| Calm breakout | all five | 8 hours | after 5 days, gold 7 |
+| 4h trend | BTC, ZEC, gold | 8 hours | when the trend fades |
+| Weekly breakout | BTC | 24 hours | when a day closes back in the range |
+| Crowd gone | BTC, ZEC, ETH, SOL | 8 hours | after 3 days, has a target |
+
+Market panic, quiet break, real pump, discount buy, Monday unwind and trapped buyers come from Strata on your PC. "Crowd gone" comes from both, because the app is surer. Same trade twice? Take it once.
+
+**You pick the size.** Each trade shows how many coins you may buy to lose at most about 0.25%, 0.5% or 1% of your account.
+
+## Start from zero
+1. On github.com: a new **public** repo named `strata-robot`. Then step 1 above.
+2. GitHub's upload page leaves out folders that start with a dot, so `.github` is probably missing. **Add file** > **Create new file**. Name: `.github/workflows/strata.yml` (each `/` makes a folder). Open `timer.txt` from the unzipped folder, copy everything, paste it into the big box. **Commit changes...** > **Commit changes**.
+3. **Settings** > **Secrets and variables** > **Actions** > **New repository secret**, twice:
 
 | Name | Secret |
 |---|---|
-| `DISCORD_WEBHOOK` | your webhook link |
-| `ACCOUNT_USD` | your account in dollars, like `5000`. Without it the robot uses 10000 |
+| `DISCORD_WEBHOOK` | the trades link, or the trades link, a space and the news link |
+| `ACCOUNT_USD` | both Lighter accounts together in dollars, like `10000` |
 
-Nobody else can read secrets, not even in a public repo.
+4. Tab **Actions**: if there is a green button to enable workflows, press it. Then step 4 above. From now on it runs by itself, about every 10 minutes.
 
-### 5. Start it
-1. Tab **Actions**. If there is a green button to enable workflows, press it.
-2. Left: **Strata robot**. Right: **Run workflow** > leave **Send a test message** ticked > green **Run workflow**.
-3. The test message is in Discord within a minute or two. From now on it runs by itself, about every 10 minutes.
-
-### 6. Make your phone buzz
-1. Discord app on your phone, same account. Hold your finger on the channel > **Notifications** > **All Messages**.
-2. Allow notifications with sound for Discord in your phone's settings.
-3. Discord on your PC: **User Settings** > **Notifications** > **Push Notification Inactive Timeout** > 1 minute. Otherwise your phone stays quiet while Discord is open on the PC.
-4. Press **Run workflow** once more to check that it buzzes.
+**Make your phone buzz:** Discord app > hold your finger on the channel > **Notifications** > **All Messages**. Allow notifications with sound for Discord in your phone's settings. Discord on the PC: **User Settings** > **Notifications** > **Push Notification Inactive Timeout** > 1 minute, else the phone stays quiet while Discord is open on the PC.
 
 ## Change something
-- **Account size:** Settings > Secrets and variables > Actions > the pencil next to `ACCOUNT_USD`. Type the new number, save.
-- **Smaller trades:** same page, tab **Variables** > **New repository variable**. Name `SIZE`, value `0.5` (half), `0.25` (a quarter) or `0` (no new trades, only close messages). `1` is normal.
-- **Test:** Actions > Strata robot > **Run workflow**.
+- **Account size:** Settings > Secrets and variables > Actions > pencil next to `ACCOUNT_USD`.
+- **Smaller sizes:** same page, tab **Variables** > **New repository variable**, name `SIZE`, value `0.5` (half) or `0` (no new trades, only close messages). `1` is normal.
 - **Pause:** Actions > Strata robot > the **...** button on the right > **Disable workflow**. The same button turns it on again. While it's paused you get no close messages either.
 
-## What you get
-- **New trade:** buy or sell near, stop, size, risk, when to skip it, when to close it.
-- **Close:** for every trade it sent, when time is up, the trend fades, the stop is hit or the weekly exit comes.
-- **Early news:** only big first-hand news about BTC, ZEC or gold, and only while price hasn't moved much. Smaller news is only noted in `news-log.jsonl`.
-- **About 7:30am:** one quiet message with the open ideas. Nothing by 9am? Then the robot isn't running.
-- **No prices for 3 hours:** it tells you once.
-
-**1am to 8am Sydney:** only A+ trades and big news buzz. Everything else waits until 8am, and new trades then only come if they're still good. So always set your stop on Lighter.
-
-| Setup | Markets | Hold |
-|---|---|---|
-| Calm breakout | BTC, ZEC, gold, ETH, SOL | 5 days, gold 7 |
-| 4h trend | BTC, ZEC, gold, ETH, SOL | until the trend fades |
-| Weekly breakout | BTC | until it closes back in the range |
-
-Scalps, real pump, discount buy, Monday unwind and trapped buyers need the app open on your PC. They use data that GitHub's computers can't reach.
-
 ## Good to know
-- **It can be late.** GitHub often starts minutes late and sometimes skips a check. These trades run for days, so the "Skip if price is" line tells you when it's too late.
-- **App and robot disagree on a 4h trend?** Trust the app. The robot has to guess what small traders are doing from yesterday's number.
-- **Losing?** Set `SIZE` to `0.5` when your account is 10% below its best, `0.25` at 15% and `0` at 18%. The app does the same with its paper account.
-- **Anyone can see** the trade rules, past alerts and logs in a public repo. Your webhook, account size and dollar amounts are not in there.
+- **It can be late.** GitHub often starts minutes late and sometimes skips a check. Every trade says until when and up to which price it counts.
+- **It doesn't know what you took.** It follows every trade it sent and counts results in "times your risk", not in dollars.
+- **App and robot disagree?** Trust the app. The robot sees small traders on another exchange, or a day later.
+- **Losing?** Set `SIZE` to `0.5` when your account is 10% below its best, `0.25` at 15% and `0` at 18%.
+- **Anyone can see** the trade rules, past trades and logs in a public repo. Your webhook and your account size are not in there.
 
 ## If something is wrong
 - **A red cross in Actions:** click it, then the step with the cross. The last line says what's wrong. One now and then is nothing.
 - **"Could not save the memory":** Settings > Actions > General > **Workflow permissions** > **Read and write permissions** > Save.
 - **It doesn't run by itself:** wait an hour first. Then open `README.md` in the repo, press the pencil, add a space and commit. That wakes the timer.
-- **Actions is blocked:** confirm your e-mail address at GitHub first.
-- **You leaked the webhook:** delete it in Discord, make a new one and save that as `DISCORD_WEBHOOK`.
+- **You leaked the webhook:** delete it in Discord, make a new one and save it as `DISCORD_WEBHOOK` and in Strata.
 - **Never delete `state.json`:** it's the robot's memory of what it sent and which trades are open.
