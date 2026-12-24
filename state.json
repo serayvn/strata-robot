@@ -487,9 +487,14 @@
    "edgar|0001213900-26-132459:ea0315159-10k_21shares.htm": 1798064177200,
    "edgar|0001104659-26-140643:tm2626975-2_s1a.htm": 1798064177200,
    "edgar|0001213900-26-132602:ea0316312-424b3_21shares.htm": 1798064177200,
-   "tree|2135907519549554882": 1798077534311
+   "tree|2135907519549554882": 1798077534311,
+   "hn|https://github.com/anthropics/crypto-notes/tree/main/notes/000011-bitcoin-upgrade": 1798080583441
   },
   "last": [
+   {
+    "title": "Notes on a design for a Bitcoin cryptography upgrade",
+    "at": 1798080583441
+   },
    {
     "title": "CoinDesk (@CoinDesk): We traced Zcash’s first Bonsai spend through mainnet. It landed in block 3,685,005, three minutes and 27 seconds after NU8 activated. The transaction measured 8,042 bytes, includ",
     "at": 1798077534311
