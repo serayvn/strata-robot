@@ -10,7 +10,7 @@ It only sends messages. It can't trade and it knows no account or password.
 ### 1. Upload the new files
 1. Right-click `strata-robot.zip` > **Extract All** > **Extract**. Open the folder until you see `robot.mjs`.
 2. Open your repo on github.com > **Add file** > **Upload files**.
-3. In the unzipped folder press **Ctrl+A** and drag everything onto the GitHub page. Wait until all names are listed, also the new ones `discord.mjs` and `chart.mjs`.
+3. In the unzipped folder press **Ctrl+A** and drag everything onto the GitHub page. Wait until all names are listed, 6 files.
 4. Press the green **Commit changes**.
 
 Your timer, your secrets and the robot's memory stay as they are.
@@ -39,9 +39,9 @@ Then switch on **The robot has the new files**. From then on Strata leaves the f
 | Message | When | Sound |
 |---|---|---|
 | **Plan** | about 9 am: what every market waits for, up and down, for both setups | yes |
-| **Get ready** | price is close to a trade | yes |
+| **Wait** | a trade is close, but there is none yet. The card changes by itself to "Started" or "No trade" | yes |
 | **Trade** | what to do, until when, stop, target, three sizes to pick from, why, how sure | yes |
-| **Too late** | the entry is over. It never comes back | no |
+| **Too late** | the trade's own card shrinks to this. It never comes back | no |
 | **Move the stop** | a 4h trend is far in profit, or a quiet day trade in gold moves your way | yes |
 | **Close it** | target, stop, time is up or the trend is over | yes |
 | **Recap** | about 9 pm: what ended today, what is open, the last 30 days | yes |
@@ -54,7 +54,6 @@ Then switch on **The robot has the new files**. From then on Strata leaves the f
 | Setup A, quick trade: second account | Markets | You can get in for | Ends |
 |---|---|---|---|
 | Range break | all five | 3 hours | after 24 hours, has a target |
-| Squeeze | all five | 6 hours | after 24 hours, has a target |
 | Dip buy | ZEC | 2 hours | after 24 hours, has a target |
 | Quiet day | gold | 30 minutes | after 24 hours. The stop follows the price |
 
@@ -64,11 +63,12 @@ Then switch on **The robot has the new files**. From then on Strata leaves the f
 | Slow breakout | all five | 8 hours | after 10 days, gold 14 |
 | Day break | all five | 1 hour | after 3 days, gold 4 |
 | Market pump | ZEC, ETH, SOL | 4 hours | after 2 days |
+| Real pump | ZEC, SOL | 6 hours | after 2 days |
 | 4h trend | BTC, ZEC, gold | 8 hours | when the trend fades |
 | Weekly breakout | BTC | 24 hours | when a day closes back in the range |
 | Crowd gone | BTC, ZEC, ETH, SOL | 8 hours | after 3 days, has a target |
 
-Market panic, quiet break, real pump, discount buy, Monday unwind and trapped buyers come from Strata on your PC. "Crowd gone" comes from both, because the app is surer. Same trade twice? Take it once.
+Market panic, quiet break, discount buy, Monday unwind and trapped buyers come from Strata on your PC. "Crowd gone" and "Real pump" come from both, because the app is surer. Same trade twice? Take it once.
 Slow breakout, day break, market pump and quiet day come from both too, until you switch on **The robot has the new files** in Strata (step 5).
 
 **You pick the size.** Each trade shows how many coins you may buy to lose at most about 0.25%, 0.5% or 1% of your account.

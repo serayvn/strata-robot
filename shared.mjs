@@ -45,6 +45,12 @@ export async function sendDiscord(payload) {
     throw new Error([401, 403, 404].includes(r.status) ? `Discord doesn't know this webhook link any more (${r.status}). Make a new webhook and save it again as the secret DISCORD_WEBHOOK.` : `Discord refused the message (${r.status}).`); }
   throw new Error(why + ' after 5 tries.'); }
 
+/* changes a message that was sent before, without a sound: old cards shrink, a waiting card gets its new numbers. false = it can't be changed any more (deleted, or another link) */
+export async function editDiscord(id, p) { if (!/^\d{5,25}$/.test(String(id || ''))) return false; const H = checkWebhook(), files = (p.files || []).filter(f => f && f.data && f.data.length), body = { content: p.content || '', embeds: p.embeds || [], attachments: [], allowed_mentions: { parse: [] } };
+  for (let k = 0; k < 3; k++) { let r; try { let q; if (files.length) { const F = new FormData(); F.append('payload_json', JSON.stringify(body)); files.forEach((f, i) => F.append(`files[${i}]`, new Blob([f.data], { type: f.type || 'image/png' }), f.name)); q = { body: F }; } else q = { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }; r = await fetch(`${H[0]}/messages/${id}`, Object.assign({ method: 'PATCH', signal: AbortSignal.timeout(12000) }, q)); } catch (e) { await sleep(1200 * (k + 1)); continue; }
+    if (r.ok) { await sleep(300); return true; } if (r.status === 429) { const j = await r.json().catch(() => ({})); await sleep(Math.min(10, +j.retry_after || 2) * 1000 + 200); continue; } if (r.status < 500) { log(`An old message could not be changed (${r.status})`); return false; } await sleep(1200 * (k + 1)); }
+  return false; }
+
 /* ---------------- start of a script ---------------- */
 /* When something is broken GitHub marks the run red and sends an e-mail. On the timer that happens once per 12 hours, not every 10 minutes; the reason is always in the log. */
 export async function start(name, main) { try { await main(); process.exit(0); } catch (e) { console.error('STOPPED: ' + hide(e.message)); let told = false; if (process.env.GITHUB_EVENT_NAME === 'schedule') try { const t = Math.floor(Date.now() / 1000), E = loadState('errors', {}); if (t - (E[name] || 0) < 12 * 3600) told = true; else { E[name] = t; saveState('errors', E); } } catch (x) { /* the memory itself is broken: stay red */ } process.exit(told ? 0 : 1); } }
