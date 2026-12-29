@@ -605,9 +605,14 @@
    "edgar|0001213900-26-133267:ea0316309-424b3_21shares.htm": 1798543348973,
    "tree|2137926867734630837": 1798557793834,
    "tree|2137927136493391874": 1798557793834,
-   "tree|1798558583810CZuHutfpppfqc": 1798561334579
+   "tree|1798558583810CZuHutfpppfqc": 1798561334579,
+   "tree|2137963586102387069": 1798565305861
   },
   "last": [
+   {
+    "title": "The Block (@TheBlockCo): THE BLOCK: Zcash developers unveiled Hinoki, an upgrade that is designed to make the network’s private transactions resistant to quantum attacks. It's slated to be deployed in",
+    "at": 1798565305861
+   },
    {
     "title": "COINDESK: Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers",
     "at": 1798561334579
