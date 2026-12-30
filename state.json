@@ -697,9 +697,14 @@
    "tree|1798655559914CZtJ2fppp": 1798656443784,
    "edgar|0001771146-26-002640:ck0001771146-20261230.htm": 1798663332383,
    "nist|https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography": 1798669395805,
-   "hn|https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/": 1798669395805
+   "hn|https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4687735/usg-follow-up-joint-statement-on-post-quantum-cryptography/": 1798669395805,
+   "hn|https://csrc.nist.gov/projects/crypto-transitions": 1798671579785
   },
   "last": [
+   {
+    "title": "NIST – Cryptographic Algorithm Transitions",
+    "at": 1798671579785
+   },
    {
     "title": "USG Follow-Up Joint Statement on Post Quantum Cryptography",
     "at": 1798669395805
