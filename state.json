@@ -688,9 +688,14 @@
    "tree|1798596888012HtpzfZIPZthaHap": 1798598029087,
    "tree|1798628527378UZTZPQPfESP": 1798629921974,
    "tree|2138263847391670505": 1798639058180,
-   "tree|1798638699279CZcatmppqww": 1798639058180
+   "tree|1798638699279CZcatmppqww": 1798639058180,
+   "edgar|0001193125-26-514402:d115250d485bxt.htm": 1798649818217
   },
   "last": [
+   {
+    "title": "PROSHARES TRUST filed a 485BXT that names Zcash",
+    "at": 1798649818217
+   },
    {
     "title": "COINTELEGRAPH: Zcash co-founder aims to make privacy proofs quantum-resistant within weeks",
     "at": 1798639058180
@@ -702,10 +707,6 @@
    {
     "title": "UNCHAINED: Zcash Team Zakura Proposes Quantum-Resistant Proofs for Every Shielded Pool",
     "at": 1798629921974
-   },
-   {
-    "title": "Zcash 🛡️ (@Zcash): ## Hinoki, the post-quantum zk-SNARK for Zcash's Ironwood Pool :: The Zakura team has announced Hinoki, a post-quantum proving system designed to replace every zk-SNARK in Zcash as",
-    "at": 1798598029087
    }
   ],
   "rules": "edddd929"
