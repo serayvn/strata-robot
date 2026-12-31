@@ -11,7 +11,9 @@ export function syd(t) { const o = {}; for (const p of PT.formatToParts(new Date
 export const when = t => { const s = syd(t); return `${s.day}, ${s.clock}`; };
 /* today only the time, else with the day */
 export const at = (t, now) => { const a = syd(t), b = syd(now); return a.date === b.date ? a.clock : a.date === syd(now + 86400).date ? `tomorrow ${a.clock}` : `${a.day}, ${a.clock}`; };
-export const QUIET = [1, 8];                         // from 1 am until 8 am only A+ trades ping
+/* true = trades, moved stops and closes come at night too. false = from 1 am to 8 am only A+ trades come, the rest waits until 8 am */
+export const NIGHT = true;
+export const QUIET = [1, 8];                         // the night: 1 am until 8 am
 export const isQuiet = (t = Date.now() / 1000) => { const h = syd(t).h; return h >= QUIET[0] && h < QUIET[1]; };
 /* which messages make the phone buzz by day. "Too late" has nothing to do for you, so it comes in silently */
 export const PINGS = { trade: 1, ready: 1, stop: 1, close: 1, plan: 1, recap: 1, news: 1, warn: 1, test: 1, missed: 0, over: 0, note: 0 };
@@ -36,7 +38,7 @@ export const grpOf = (L, k) => (L && L.grpOf ? L.grpOf(k) : /^(mp|qb|hc|iw|ic|id
 export const grpText = g => `${GRP[g].n}, ${GRP[g].w} (${GRP[g].acc})`;
 const FAST = /^(mp|qb|hc|pn)$/, five = k => FAST.test(k);
 /* how far away the stop will be, in normal days (daily ATR). Only for "get ready": the trade itself brings the app's own stop. test/texts.mjs compares them */
-export const STOPS = { cb: 1.25, cg: 1.5, iw: 0.75, id: 0.75, qd: 0.5, db: 0.4 };
+export const STOPS = { cb: 1.25, cg: 0.9, iw: 0.75, id: 0.75, qd: 0.5, db: 0.4 };
 
 /* ---------------- what our tests say: everything comes out of the app's own tables ---------------- */
 /* how trades of this kind usually go: [half, three quarters of the winners were not deeper in the red first, how far the middle winner got, after how many hours], in normal days (the app's PTH table) */

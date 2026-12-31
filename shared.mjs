@@ -11,8 +11,8 @@
    The workflow saves state.json to the repo after all steps, also when one of them failed.
    A public repo shows state.json and the logs to everyone: keep account size and dollar amounts out of both. */
 import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
-import { syd, when, QUIET, isQuiet } from './discord.mjs';
-export { syd, when, QUIET, isQuiet };
+import { syd, when, QUIET, NIGHT, isQuiet } from './discord.mjs';
+export { syd, when, QUIET, NIGHT, isQuiet };
 
 const sleep = ms => new Promise(r => setTimeout(r, ms)), DIR = path.dirname(fileURLToPath(import.meta.url));
 

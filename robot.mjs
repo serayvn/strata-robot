@@ -3,7 +3,7 @@
 import path from 'node:path'; import zlib from 'node:zlib'; import { pathToFileURL } from 'node:url';
 import { makeStrata, SOURCE } from './lib.mjs';
 import * as M from './discord.mjs';
-import { sendDiscord, editDiscord, loadState, saveState, checkWebhook, isQuiet, QUIET, syd, when, log, start } from './shared.mjs';
+import { sendDiscord, editDiscord, loadState, saveState, checkWebhook, isQuiet, QUIET, NIGHT, syd, when, log, start } from './shared.mjs';
 export { sendDiscord, loadState, saveState, isQuiet };
 
 /* ---------------- settings ---------------- */
@@ -66,7 +66,7 @@ const HVNOTE = TWICE;
 export const EMPTY = { daily: '', recap: '', open: [], done: [], hold: [], fail: {}, crowd: {}, paper: {}, gone: {}, seen: {}, ready: {}, near: {} };
 /* S = the robot's memory. c = { now, account, size, load(sym, tf, n), crowdDay(sym, day), fear(now), post(payload, ping, message), save(S) }. For the tests also: Date, isQuiet(now), crowdZ(sym, now), all (every signal, like the app's track record), draw: false (no pictures) */
 export async function runOnce(S, c) {
-  const { now } = c, quiet = (c.isQuiet || isQuiet)(now), bad = {}, cache = {}; let changed = false; const save = () => { changed = true; c.save(S); };
+  const { now } = c, late = (c.isQuiet || isQuiet)(now), quiet = late && !(c.night == null ? NIGHT : c.night), bad = {}, cache = {}; let changed = false; const save = () => { changed = true; c.save(S); };
   /* candles: everything the app's own calculation will ask for, fetched side by side */
   const load = (y, tf, n) => { const k = y + tf; if (!cache[k] || cache[k].n < n) { const p = c.load(y, tf, n); p.catch(() => {}); cache[k] = { n, p }; } return cache[k].p.then(B => B.slice(-n), e => { bad[y] = e.message; throw e; }); };
   for (const y of Object.keys(MK)) for (const [tf, n] of [['4h', 1000], ['1h', 6000], ['1d', 60]]) if (tf !== '1d' || y !== GOLD) load(y, tf, n).catch(() => {});
@@ -127,16 +127,16 @@ export async function runOnce(S, c) {
   /* 3. wait: a trade is close. Once per market, side and group in 6 hours, never at night, one message for each. Its card changes by itself: new numbers after every check, "Started" or "No trade" when it is decided */
   if (!c.all) { const N = []; for (const y of NPC) if (!bad[y]) try { N.push(...M.nearOf(L, y, { now })); } catch (e) { log(`${nm(y)}: get ready: ${e.message}`); } const near = S.near = S.near || {};
     for (const [k, q] of Object.entries(near)) { const on = S.open.some(r => r.y === q.y && r.s === q.s && r.kind === q.k && r.t >= q.t - 60), n = N.find(r => r.y === q.y && r.s === q.s && r.k === q.k); if (!on && now < q.chk + 240) continue; if (on || !n || now - q.t > AGAIN) { await change(q.id, M.overCard(L, q, on ? 'started' : 'away')); delete near[k]; save(); log(`old card: ${on ? 'started' : 'no trade'}, ${SIDE(q.s)} ${nm(q.y)}`); } else { if (await change(q.id, M.readyMsg(L, n, { now, acct }))) q.chk = M.nextClose(q.k, now); else delete near[k]; save(); } }
-    if (!quiet && c.size > 0) for (const r of N.filter(q => KINDS.includes(q.k)).sort((a, b) => b.done - a.done).slice(0, 3)) { const g = grp(r.k), k = r.y + r.s + g; if (now - (S.ready[k] || 0) < AGAIN || S.open.some(o => o.y === r.y && !o.sw && grp(o.kind) === g && (g === 'A' || o.s === r.s)) || S.done.some(o => o.y === r.y && o.s === r.s && now - o.t < AGAIN)) continue;
+    if (!late && c.size > 0) for (const r of N.filter(q => KINDS.includes(q.k)).sort((a, b) => b.done - a.done).slice(0, 3)) { const g = grp(r.k), k = r.y + r.s + g; if (now - (S.ready[k] || 0) < AGAIN || S.open.some(o => o.y === r.y && !o.sw && grp(o.kind) === g && (g === 'A' || o.s === r.s)) || S.done.some(o => o.y === r.y && o.s === r.s && now - o.t < AGAIN)) continue;
       const id = idOf(await say(M.readyMsg(L, r, { now, acct }))); S.ready[k] = now; if (id) near[k] = { id, t: now, y: r.y, s: r.s, k: r.k, chk: M.nextClose(r.k, now) }; save(); log(`posted: get ready, ${SIDE(r.s)} ${nm(r.y)} (${name(r.k)})`); } }
   /* 4. no data for 3 hours: say it once, and once more when it is back */
   const F = S.fail, was = JSON.stringify(F); for (const y of NPC) { if (bad[y]) { if (F[y]) delete F[y].back; else F[y] = { t: now }; } else if (F[y]) { if (F[y].told) F[y].back = 1; else delete F[y]; } }
-  if (!quiet) { const down = NPC.filter(y => F[y] && !F[y].told && now - F[y].t >= FAIL_AFTER), back = NPC.filter(y => F[y] && F[y].back); if (down.length) { await say(M.noteMsg('The robot can\u2019t read prices', `No prices for ${down.map(M.cname).join(', ')} since ${when(Math.min(...down.map(y => F[y].t)))}.\nYou may miss trades there. It keeps trying and tells you when it works again. Your stops on Lighter still work.`, { type: 'warn', color: M.C.a })); for (const y of down) F[y].told = 1; } if (back.length) { await say(M.noteMsg('Prices work again', `The robot reads ${back.map(M.cname).join(', ')} again.`)); for (const y of back) delete F[y]; } }
+  if (!late) { const down = NPC.filter(y => F[y] && !F[y].told && now - F[y].t >= FAIL_AFTER), back = NPC.filter(y => F[y] && F[y].back); if (down.length) { await say(M.noteMsg('The robot can\u2019t read prices', `No prices for ${down.map(M.cname).join(', ')} since ${when(Math.min(...down.map(y => F[y].t)))}.\nYou may miss trades there. It keeps trying and tells you when it works again. Your stops on Lighter still work.`, { type: 'warn', color: M.C.a })); for (const y of down) F[y].told = 1; } if (back.length) { await say(M.noteMsg('Prices work again', `The robot reads ${back.map(M.cname).join(', ')} again.`)); for (const y of back) delete F[y]; } }
   if (JSON.stringify(F) !== was) save();
   /* 5. the plan at 9 in the morning, the recap at 9 in the evening */
   const s = syd(now), here = S.open.filter(r => !r.sw), t0 = now - s.min * 60, WG = { ran: 'price went too far', failed: 'price turned around', time: 'the time was over' };
   if (s.min >= MORNING && s.h < 12 && S.daily !== s.date) { let f = null, tell = ''; try { f = c.fear ? await c.fear(now) : null; } catch (e) { log('options: ' + e.message); } try { tell = bad.BTCUSDT ? '' : await tellNow(L, load, crowd && crowd.z); } catch (e) { /* then without it */ }
-    const lost = Object.values(S.gone).filter(q => q.t >= t0 && q.y && isQuiet(q.t)).map(q => `${M.WW(q.s)} ${M.cname(q.y)}, ${name(q.k)}: ${WG[q.w] || 'gone'} at ${syd(q.t).clock}`); await say(M.planMsg(L, { now, open: here, bad, fear: f, tell, lost, wait })); S.daily = s.date; save(); log('posted: the plan for today'); }
+    const lost = (NIGHT ? [] : Object.values(S.gone)).filter(q => q.t >= t0 && q.y && isQuiet(q.t)).map(q => `${M.WW(q.s)} ${M.cname(q.y)}, ${name(q.k)}: ${WG[q.w] || 'gone'} at ${syd(q.t).clock}`); await say(M.planMsg(L, { now, open: here, bad, fear: f, tell, lost, wait })); S.daily = s.date; save(); log('posted: the plan for today'); }
   if (s.min >= EVENING && S.recap !== s.date) { const D = S.done.filter(r => r.t1 >= t0), M30 = S.done.filter(r => r.t1 >= now - 30 * DAY).map(M.riskR), plus = M30.filter(x => x > 0).reduce((a, x) => a + x, 0), minus = -M30.filter(x => x < 0).reduce((a, x) => a + x, 0);
     await say(M.recapMsg(L, { now, done: D, open: here, fresh: here.filter(r => r.t >= t0), month: { n: M30.length, w: M30.filter(x => x > 0).length, R: plus - minus, pf: minus > 0 ? plus / minus : null } })); S.recap = s.date; save(); log('posted: the recap of today'); }
   /* forget what is long over */

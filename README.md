@@ -47,7 +47,9 @@ Then switch on **The robot has the new files**. From then on Strata leaves the f
 | **Recap** | about 9 pm: what ended today, what is open, the last 30 days | yes |
 | **Early news** | only big first-hand news about BTC, ZEC or gold, while price hasn't moved much | yes |
 
-**1 am to 8 am only A+ trades make a sound.** The others wait until 8 am and only come if they're still good. So always set your stop on Lighter, and the target if there is one.
+**Trades come at night too**, also moved stops and closes. "Wait" cards don't come between 1 am and 8 am. Want quiet nights? Open `discord.mjs` here on GitHub, press the pencil, change `NIGHT = true` to `NIGHT = false` and commit. Then only A+ trades come at night and the rest waits until 8 am.
+
+Always set your stop on Lighter, and the target if there is one.
 
 **Two accounts on Lighter.** Every message says which one:
 
