@@ -61,14 +61,14 @@ Always set your stop on Lighter, and the target if there is one.
 
 | Setup B, longer hold: main account | Markets | You can get in for | Ends |
 |---|---|---|---|
-| Calm breakout | all five | 8 hours | after 5 days, gold 7 |
-| Slow breakout | all five | 8 hours | after 10 days, gold 14 |
-| Day break | all five | 1 hour | after 3 days, gold 4 |
+| Calm breakout | all five | 16 hours | after 5 days, gold 7 |
+| Slow breakout | all five | a day | after 10 days, gold 14 |
+| Day break | all five | 4 hours | after 3 days, gold 4 |
 | Market pump | ZEC, ETH, SOL | 4 hours | after 2 days |
 | Real pump | ZEC, SOL | 6 hours | after 2 days |
-| 4h trend | BTC, ZEC, gold | 8 hours | when the trend fades |
+| 4h trend | all five | 8 hours | when the trend fades |
 | Weekly breakout | BTC | 24 hours | when a day closes back in the range |
-| Crowd gone | BTC, ZEC, ETH, SOL | 8 hours | after 3 days, has a target |
+| Crowd gone | BTC, ZEC, ETH, SOL | a day | after 3 days, has a target |
 
 Market panic, quiet break, discount buy, Monday unwind and trapped buyers come from Strata on your PC. "Crowd gone" and "Real pump" come from both, because the app is surer. Same trade twice? Take it once.
 Slow breakout, day break, market pump and quiet day come from both too, until you switch on **The robot has the new files** in Strata (step 5).
