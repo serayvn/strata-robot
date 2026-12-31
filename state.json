@@ -704,9 +704,14 @@
    "hn|https://csrc.nist.gov/projects/crypto-transitions": 1798671579785,
    "tree|1798702185665CUalbNcfupuaoeffp": 1798703174884,
    "tree|2138570537932931183": 1798713161744,
-   "tree|1798722015349ZPJUtPPPFQA": 1798723750540
+   "tree|1798722015349ZPJUtPPPFQA": 1798723750540,
+   "tree|1798724257910CZZDIHPStSPPfQCR": 1798725467439
   },
   "last": [
+   {
+    "title": "CROWDFUNDINSIDER: Zcash (ZEC) Devs Introduce Hinoki Proof System to Shield Private Payments from Quantum Computing Risks",
+    "at": 1798725467439
+   },
    {
     "title": "Zcash Plans January Upgrade to Protect Private Payments From Quantum Attacks",
     "at": 1798723750540
