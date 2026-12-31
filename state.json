@@ -702,9 +702,14 @@
    "tree|1798722015349ZPJUtPPPFQA": 1798723750540,
    "tree|1798724257910CZZDIHPStSPPfQCR": 1798725467439,
    "hn|https://csrc.nist.gov/News/2026/accelerating-cryptographic-algorithm-transition": 1798730992941,
-   "tree|2138650678851522794": 1798730992941
+   "tree|2138650678851522794": 1798730992941,
+   "tree|2138658942234538325": 1798731963159
   },
   "last": [
+   {
+    "title": "Dusk (@DuskFoundation): The NSA and NIST just urged a faster move to post-quantum cryptography. Their statement covers the elliptic curves used to sign wallet transactions and the pairing-based crypto",
+    "at": 1798731963159
+   },
    {
     "title": "Anoma (@anoma): 2026 was the year Anoma shipped. Non-stop. It was a legendary year for privacy enjoyoors. Here's a look back at just some of the year's accomplishments: • Launched @AnomaPay V1 and exp",
     "at": 1798730992941
